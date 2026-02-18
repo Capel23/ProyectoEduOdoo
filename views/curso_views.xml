@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista List de Cursos -->
+    <record id="view_eduodoo_curso_tree" model="ir.ui.view">
+        <field name="name">eduodoo.curso.tree</field>
+        <field name="model">eduodoo.curso</field>
+        <field name="arch" type="xml">
+            <list string="Cursos">
+                <field name="name"/>
+                <field name="nivel" widget="badge" decoration-info="nivel in ['a1','a2']" decoration-warning="nivel in ['b1','b2']" decoration-success="nivel in ['c1','c2']"/>
+                <field name="precio" widget="monetary"/>
+                <field name="total_sesiones"/>
+                <field name="total_alumnos"/>
+                <field name="profesor_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista Form de Cursos -->
+    <record id="view_eduodoo_curso_form" model="ir.ui.view">
+        <field name="name">eduodoo.curso.form</field>
+        <field name="model">eduodoo.curso</field>
+        <field name="arch" type="xml">
+            <form string="Curso">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Título del Curso"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="nivel"/>
+                            <field name="precio"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="total_sesiones"/>
+                            <field name="total_alumnos"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Descripción">
+                            <field name="descripcion" placeholder="Descripción del curso..."/>
+                        </page>
+                        <page string="Profesores">
+                            <field name="profesor_ids">
+                                <list>
+                                    <field name="nombre_completo"/>
+                                    <field name="titulacion"/>
+                                    <field name="email"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Sesiones">
+                            <field name="sesion_ids">
+                                <list>
+                                    <field name="fecha_inicio"/>
+                                    <field name="duracion"/>
+                                    <field name="profesor_id"/>
+                                    <field name="porcentaje_ocupacion" widget="progressbar"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Clases">
+                            <field name="clase_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="codigo"/>
+                                    <field name="horario_display"/>
+                                    <field name="profesor_id"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista Kanban de Cursos -->
+    <record id="view_eduodoo_curso_kanban" model="ir.ui.view">
+        <field name="name">eduodoo.curso.kanban</field>
+        <field name="model">eduodoo.curso</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+                <field name="name"/>
+                <field name="nivel"/>
+                <field name="precio"/>
+                <field name="total_sesiones"/>
+                <field name="total_alumnos"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_content">
+                            <div class="o_kanban_record_title">
+                                <strong><field name="name"/></strong>
+                            </div>
+                            <div class="o_kanban_record_subtitle">
+                                Nivel: <field name="nivel"/>
+                            </div>
+                            <div class="mt-2">
+                                <span class="badge bg-primary">
+                                    <field name="total_sesiones"/> sesiones
+                                </span>
+                                <span class="badge bg-success">
+                                    <field name="total_alumnos"/> alumnos
+                                </span>
+                            </div>
+                            <div class="mt-2">
+                                <strong>Precio: <field name="precio"/>€</strong>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Vista Search de Cursos -->
+    <record id="view_eduodoo_curso_search" model="ir.ui.view">
+        <field name="name">eduodoo.curso.search</field>
+        <field name="model">eduodoo.curso</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Cursos">
+                <field name="name"/>
+                <field name="nivel"/>
+                <field name="profesor_ids"/>
+                <filter string="Principiante (A1-A2)" name="principiante" domain="[('nivel', 'in', ['a1', 'a2'])]"/>
+                <filter string="Intermedio (B1-B2)" name="intermedio" domain="[('nivel', 'in', ['b1', 'b2'])]"/>
+                <filter string="Avanzado (C1-C2)" name="avanzado" domain="[('nivel', 'in', ['c1', 'c2'])]"/>
+                <separator/>
+                <filter string="Archivados" name="archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Nivel" name="group_nivel" context="{'group_by': 'nivel'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Acción de Cursos -->
+    <record id="action_eduodoo_curso" model="ir.actions.act_window">
+        <field name="name">Cursos</field>
+        <field name="res_model">eduodoo.curso</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primer curso
+            </p>
+            <p>
+                Define los cursos que ofrece tu academia con sus niveles y precios.
+            </p>
+        </field>
+    </record>
+</odoo>

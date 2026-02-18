@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista List de Sesiones -->
+    <record id="view_eduodoo_sesion_tree" model="ir.ui.view">
+        <field name="name">eduodoo.sesion.tree</field>
+        <field name="model">eduodoo.sesion</field>
+        <field name="arch" type="xml">
+            <list string="Sesiones" decoration-danger="esta_llena" decoration-warning="porcentaje_ocupacion &gt;= 80 and not esta_llena" decoration-success="porcentaje_ocupacion &lt; 50">
+                <field name="name"/>
+                <field name="curso_id"/>
+                <field name="profesor_id"/>
+                <field name="fecha_inicio"/>
+                <field name="duracion"/>
+                <field name="num_asientos"/>
+                <field name="asientos_ocupados"/>
+                <field name="porcentaje_ocupacion" widget="progressbar"/>
+                <field name="esta_llena" invisible="1"/>
+                <field name="state" widget="badge" decoration-info="state == 'borrador'" decoration-warning="state == 'confirmada'" decoration-success="state == 'en_curso'" decoration-muted="state == 'finalizada'" decoration-danger="state == 'cancelada'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista Form de Sesiones -->
+    <record id="view_eduodoo_sesion_form" model="ir.ui.view">
+        <field name="name">eduodoo.sesion.form</field>
+        <field name="model">eduodoo.sesion</field>
+        <field name="arch" type="xml">
+            <form string="Sesión">
+                <header>
+                    <button name="action_confirmar" string="Confirmar" type="object" class="btn-primary" invisible="state != 'borrador'"/>
+                    <button name="action_iniciar" string="Iniciar" type="object" class="btn-primary" invisible="state != 'confirmada'"/>
+                    <button name="action_finalizar" string="Finalizar" type="object" class="btn-success" invisible="state != 'en_curso'"/>
+                    <button name="action_cancelar" string="Cancelar" type="object" class="btn-danger" invisible="state in ['finalizada', 'cancelada']"/>
+                    <button name="action_borrador" string="Volver a Borrador" type="object" invisible="state != 'cancelada'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="borrador,confirmada,en_curso,finalizada"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Información de la Sesión">
+                            <field name="curso_id"/>
+                            <field name="profesor_id"/>
+                            <field name="clase_id"/>
+                            <field name="fecha_inicio"/>
+                            <field name="fecha_fin"/>
+                            <field name="duracion"/>
+                        </group>
+                        <group string="Capacidad">
+                            <field name="num_asientos"/>
+                            <field name="asientos_ocupados"/>
+                            <field name="asientos_disponibles"/>
+                            <label for="porcentaje_ocupacion"/>
+                            <div class="o_row">
+                                <field name="porcentaje_ocupacion" widget="progressbar" class="w-100"/>
+                            </div>
+                            <field name="esta_llena" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Alumnos Inscritos">
+                            <field name="alumno_ids">
+                                <list>
+                                    <field name="nombre_completo"/>
+                                    <field name="email"/>
+                                    <field name="telefono"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notas">
+                            <field name="notas" placeholder="Notas adicionales..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista Calendar de Sesiones -->
+    <record id="view_eduodoo_sesion_calendar" model="ir.ui.view">
+        <field name="name">eduodoo.sesion.calendar</field>
+        <field name="model">eduodoo.sesion</field>
+        <field name="arch" type="xml">
+            <calendar string="Calendario de Sesiones" 
+                      date_start="fecha_inicio" 
+                      date_stop="fecha_fin" 
+                      color="color"
+                      mode="week"
+                      event_open_popup="true"
+                      quick_create="false">
+                <field name="name"/>
+                <field name="curso_id"/>
+                <field name="profesor_id"/>
+                <field name="porcentaje_ocupacion"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- Vista Kanban de Sesiones -->
+    <record id="view_eduodoo_sesion_kanban" model="ir.ui.view">
+        <field name="name">eduodoo.sesion.kanban</field>
+        <field name="model">eduodoo.sesion</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="curso_id"/>
+                <field name="profesor_id"/>
+                <field name="fecha_inicio"/>
+                <field name="porcentaje_ocupacion"/>
+                <field name="esta_llena"/>
+                <field name="state"/>
+                <field name="color"/>
+                <progressbar field="state" colors='{"borrador": "muted", "confirmada": "warning", "en_curso": "success", "finalizada": "info", "cancelada": "danger"}'/>
+                <templates>
+                    <t t-name="card" class="flex-row">
+                        <aside>
+                            <field name="color" widget="color_picker"/>
+                        </aside>
+                        <main>
+                            <field name="name" class="fw-bold fs-5"/>
+                            <div class="text-muted">
+                                <field name="curso_id"/>
+                            </div>
+                            <div>
+                                <i class="fa fa-user me-1"/> <field name="profesor_id"/>
+                            </div>
+                            <div>
+                                <i class="fa fa-calendar me-1"/> <field name="fecha_inicio"/>
+                            </div>
+                            <div class="mt-2">
+                                <field name="porcentaje_ocupacion" widget="progressbar"/>
+                            </div>
+                            <footer>
+                                <field name="state" widget="label_selection" options="{'classes': {'borrador': 'default', 'confirmada': 'warning', 'en_curso': 'success', 'finalizada': 'info', 'cancelada': 'danger'}}"/>
+                                <span t-if="record.esta_llena.raw_value" class="badge bg-danger">LLENA</span>
+                            </footer>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Vista Search de Sesiones -->
+    <record id="view_eduodoo_sesion_search" model="ir.ui.view">
+        <field name="name">eduodoo.sesion.search</field>
+        <field name="model">eduodoo.sesion</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Sesiones">
+                <field name="name"/>
+                <field name="curso_id"/>
+                <field name="profesor_id"/>
+                <filter string="Hoy" name="today" domain="[('fecha_inicio', '&gt;=', datetime.datetime.combine(context_today(), datetime.time(0,0,0))), ('fecha_inicio', '&lt;=', datetime.datetime.combine(context_today(), datetime.time(23,59,59)))]"/>
+                <filter string="Esta semana" name="this_week" domain="[('fecha_inicio', '&gt;=', (context_today() - relativedelta(days=context_today().weekday())).strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter string="Disponibles" name="available" domain="[('esta_llena', '=', False)]"/>
+                <filter string="Llenas" name="full" domain="[('esta_llena', '=', True)]"/>
+                <separator/>
+                <filter string="Borrador" name="draft" domain="[('state', '=', 'borrador')]"/>
+                <filter string="Confirmadas" name="confirmed" domain="[('state', '=', 'confirmada')]"/>
+                <filter string="En Curso" name="in_progress" domain="[('state', '=', 'en_curso')]"/>
+                <filter string="Finalizadas" name="done" domain="[('state', '=', 'finalizada')]"/>
+                <separator/>
+                <filter string="Archivados" name="archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Curso" name="group_curso" context="{'group_by': 'curso_id'}"/>
+                    <filter string="Profesor" name="group_profesor" context="{'group_by': 'profesor_id'}"/>
+                    <filter string="Estado" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Fecha" name="group_fecha" context="{'group_by': 'fecha_inicio:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Acción de Sesiones -->
+    <record id="action_eduodoo_sesion" model="ir.actions.act_window">
+        <field name="name">Sesiones</field>
+        <field name="res_model">eduodoo.sesion</field>
+        <field name="view_mode">list,kanban,calendar,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Programa tu primera sesión
+            </p>
+            <p>
+                Las sesiones son las clases programadas para cada curso.
+            </p>
+        </field>
+    </record>
+
+    <!-- Acción específica para vista Calendario -->
+    <record id="action_eduodoo_sesion_calendar" model="ir.actions.act_window">
+        <field name="name">Calendario de Sesiones</field>
+        <field name="res_model">eduodoo.sesion</field>
+        <field name="view_mode">calendar,list,form</field>
+    </record>
+
+    <!-- Acción específica para vista Kanban -->
+    <record id="action_eduodoo_sesion_kanban" model="ir.actions.act_window">
+        <field name="name">Planificación de Sesiones</field>
+        <field name="res_model">eduodoo.sesion</field>
+        <field name="view_mode">kanban,list,calendar,form</field>
+    </record>
+</odoo>

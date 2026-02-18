@@ -1,0 +1,507 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <!-- ==================== PROFESORES ==================== -->
+        <record id="profesor_javier" model="eduodoo.profesor">
+            <field name="name">Javier</field>
+            <field name="apellidos">Martín Rivero</field>
+            <field name="email">javier.martin@eduodoo.com</field>
+            <field name="telefono">600111222</field>
+            <field name="titulacion">Licenciado en Filología Inglesa</field>
+            <field name="especialidad">Inglés niveles A1 y A2</field>
+        </record>
+
+        <record id="profesor_juancarlos" model="eduodoo.profesor">
+            <field name="name">Juan Carlos</field>
+            <field name="apellidos">Jiménez</field>
+            <field name="email">juancarlos.jimenez@eduodoo.com</field>
+            <field name="telefono">600333444</field>
+            <field name="titulacion">Licenciado en Traducción e Interpretación</field>
+            <field name="especialidad">Inglés nivel B1</field>
+        </record>
+
+        <record id="profesor_sergio" model="eduodoo.profesor">
+            <field name="name">Sergio</field>
+            <field name="apellidos">Montes</field>
+            <field name="email">sergio.montes@eduodoo.com</field>
+            <field name="telefono">600555666</field>
+            <field name="titulacion">Máster en Enseñanza de Inglés</field>
+            <field name="especialidad">Inglés nivel B2</field>
+        </record>
+
+        <record id="profesor_ines" model="eduodoo.profesor">
+            <field name="name">Inés</field>
+            <field name="apellidos">Romero</field>
+            <field name="email">ines.romero@eduodoo.com</field>
+            <field name="telefono">600777888</field>
+            <field name="titulacion">Doctora en Lingüística Aplicada</field>
+            <field name="especialidad">Inglés niveles C1 y C2</field>
+        </record>
+
+        <!-- ==================== CURSOS ==================== -->
+        <record id="curso_a1" model="eduodoo.curso">
+            <field name="name">Inglés A1 - Principiante</field>
+            <field name="descripcion">Curso de inglés nivel A1. Introducción al idioma: saludos, presentaciones, vocabulario básico, gramática elemental y comprensión de frases sencillas.</field>
+            <field name="nivel">a1</field>
+            <field name="precio">200.00</field>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_javier')])]"/>
+        </record>
+
+        <record id="curso_a2" model="eduodoo.curso">
+            <field name="name">Inglés A2 - Elemental</field>
+            <field name="descripcion">Curso de inglés nivel A2. Comunicación en situaciones cotidianas, descripción del entorno, expresión de necesidades básicas y tiempos verbales fundamentales.</field>
+            <field name="nivel">a2</field>
+            <field name="precio">220.00</field>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_javier')])]"/>
+        </record>
+
+        <record id="curso_b1" model="eduodoo.curso">
+            <field name="name">Inglés B1 - Intermedio</field>
+            <field name="descripcion">Curso de inglés nivel B1. Comprensión de textos claros, conversación fluida sobre temas habituales, redacción de textos sencillos y gramática intermedia.</field>
+            <field name="nivel">b1</field>
+            <field name="precio">280.00</field>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_juancarlos')])]"/>
+        </record>
+
+        <record id="curso_b2" model="eduodoo.curso">
+            <field name="name">Inglés B2 - Intermedio Alto</field>
+            <field name="descripcion">Curso de inglés nivel B2. Comprensión de textos complejos, interacción con fluidez y espontaneidad, producción de textos detallados y argumentación.</field>
+            <field name="nivel">b2</field>
+            <field name="precio">320.00</field>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_sergio')])]"/>
+        </record>
+
+        <record id="curso_c1" model="eduodoo.curso">
+            <field name="name">Inglés C1 - Avanzado</field>
+            <field name="descripcion">Curso de inglés nivel C1. Comprensión de textos extensos y exigentes, expresión fluida y espontánea, uso flexible y efectivo del idioma en contextos profesionales y académicos.</field>
+            <field name="nivel">c1</field>
+            <field name="precio">380.00</field>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_ines')])]"/>
+        </record>
+
+        <record id="curso_c2" model="eduodoo.curso">
+            <field name="name">Inglés C2 - Maestría</field>
+            <field name="descripcion">Curso de inglés nivel C2. Dominio completo del idioma. Comprensión sin esfuerzo, expresión precisa con matices de significado, nivel nativo.</field>
+            <field name="nivel">c2</field>
+            <field name="precio">450.00</field>
+            <field name="profesor_ids" eval="[(6, 0, [ref('profesor_ines')])]"/>
+        </record>
+
+        <!-- ==================== ALUMNOS ==================== -->
+        <record id="alumno_laura" model="eduodoo.alumno">
+            <field name="name">Laura</field>
+            <field name="apellidos">Pérez Gómez</field>
+            <field name="email">laura.perez@email.com</field>
+            <field name="telefono">611111111</field>
+            <field name="dni">12345678A</field>
+            <field name="fecha_nacimiento">1998-03-15</field>
+        </record>
+
+        <record id="alumno_carlos" model="eduodoo.alumno">
+            <field name="name">Carlos</field>
+            <field name="apellidos">López Ruiz</field>
+            <field name="email">carlos.lopez@email.com</field>
+            <field name="telefono">611222222</field>
+            <field name="dni">23456789B</field>
+            <field name="fecha_nacimiento">1999-07-22</field>
+        </record>
+
+        <record id="alumno_maria" model="eduodoo.alumno">
+            <field name="name">María</field>
+            <field name="apellidos">García Sánchez</field>
+            <field name="email">maria.garcia@email.com</field>
+            <field name="telefono">611333333</field>
+            <field name="dni">34567890C</field>
+            <field name="fecha_nacimiento">2000-01-10</field>
+        </record>
+
+        <record id="alumno_pedro" model="eduodoo.alumno">
+            <field name="name">Pedro</field>
+            <field name="apellidos">Martínez Díaz</field>
+            <field name="email">pedro.martinez@email.com</field>
+            <field name="telefono">611444444</field>
+            <field name="dni">45678901D</field>
+            <field name="fecha_nacimiento">1997-11-05</field>
+        </record>
+
+        <record id="alumno_ana" model="eduodoo.alumno">
+            <field name="name">Ana</field>
+            <field name="apellidos">Fernández Torres</field>
+            <field name="email">ana.fernandez@email.com</field>
+            <field name="telefono">611555555</field>
+            <field name="dni">56789012E</field>
+            <field name="fecha_nacimiento">2001-06-18</field>
+        </record>
+
+        <record id="alumno_david" model="eduodoo.alumno">
+            <field name="name">David</field>
+            <field name="apellidos">Hernández Muñoz</field>
+            <field name="email">david.hernandez@email.com</field>
+            <field name="telefono">611666666</field>
+            <field name="dni">67890123F</field>
+            <field name="fecha_nacimiento">1996-09-30</field>
+        </record>
+
+        <record id="alumno_elena" model="eduodoo.alumno">
+            <field name="name">Elena</field>
+            <field name="apellidos">Romero Navarro</field>
+            <field name="email">elena.romero@email.com</field>
+            <field name="telefono">611777777</field>
+            <field name="dni">78901234G</field>
+            <field name="fecha_nacimiento">2000-04-25</field>
+        </record>
+
+        <record id="alumno_pablo" model="eduodoo.alumno">
+            <field name="name">Pablo</field>
+            <field name="apellidos">Jiménez Moreno</field>
+            <field name="email">pablo.jimenez@email.com</field>
+            <field name="telefono">611888888</field>
+            <field name="dni">89012345H</field>
+            <field name="fecha_nacimiento">1999-12-12</field>
+        </record>
+
+        <record id="alumno_sofia" model="eduodoo.alumno">
+            <field name="name">Sofía</field>
+            <field name="apellidos">Álvarez Iglesias</field>
+            <field name="email">sofia.alvarez@email.com</field>
+            <field name="telefono">611999999</field>
+            <field name="dni">90123456J</field>
+            <field name="fecha_nacimiento">2002-08-07</field>
+        </record>
+
+        <record id="alumno_miguel" model="eduodoo.alumno">
+            <field name="name">Miguel</field>
+            <field name="apellidos">Ruiz Castillo</field>
+            <field name="email">miguel.ruiz@email.com</field>
+            <field name="telefono">612000000</field>
+            <field name="dni">01234567K</field>
+            <field name="fecha_nacimiento">1998-02-28</field>
+        </record>
+
+        <record id="alumno_raquel" model="eduodoo.alumno">
+            <field name="name">Raquel</field>
+            <field name="apellidos">Vega Ortega</field>
+            <field name="email">raquel.vega@email.com</field>
+            <field name="telefono">612111111</field>
+            <field name="dni">11223344L</field>
+            <field name="fecha_nacimiento">2000-05-14</field>
+        </record>
+
+        <record id="alumno_adrian" model="eduodoo.alumno">
+            <field name="name">Adrián</field>
+            <field name="apellidos">Blanco Serrano</field>
+            <field name="email">adrian.blanco@email.com</field>
+            <field name="telefono">612222222</field>
+            <field name="dni">22334455M</field>
+            <field name="fecha_nacimiento">1999-10-20</field>
+        </record>
+
+        <record id="alumno_lucia" model="eduodoo.alumno">
+            <field name="name">Lucía</field>
+            <field name="apellidos">Morales Gil</field>
+            <field name="email">lucia.morales@email.com</field>
+            <field name="telefono">612333333</field>
+            <field name="dni">33445566N</field>
+            <field name="fecha_nacimiento">2001-01-08</field>
+        </record>
+
+        <record id="alumno_daniel" model="eduodoo.alumno">
+            <field name="name">Daniel</field>
+            <field name="apellidos">Prieto Cano</field>
+            <field name="email">daniel.prieto@email.com</field>
+            <field name="telefono">612444444</field>
+            <field name="dni">44556677P</field>
+            <field name="fecha_nacimiento">1997-08-03</field>
+        </record>
+
+        <record id="alumno_carmen" model="eduodoo.alumno">
+            <field name="name">Carmen</field>
+            <field name="apellidos">Domínguez Reyes</field>
+            <field name="email">carmen.dominguez@email.com</field>
+            <field name="telefono">612555555</field>
+            <field name="dni">55667788Q</field>
+            <field name="fecha_nacimiento">2000-11-27</field>
+        </record>
+
+        <record id="alumno_alvaro" model="eduodoo.alumno">
+            <field name="name">Álvaro</field>
+            <field name="apellidos">Santos Medina</field>
+            <field name="email">alvaro.santos@email.com</field>
+            <field name="telefono">612666666</field>
+            <field name="dni">66778899R</field>
+            <field name="fecha_nacimiento">1998-04-16</field>
+        </record>
+
+        <record id="alumno_irene" model="eduodoo.alumno">
+            <field name="name">Irene</field>
+            <field name="apellidos">Herrera Molina</field>
+            <field name="email">irene.herrera@email.com</field>
+            <field name="telefono">612777777</field>
+            <field name="dni">77889900S</field>
+            <field name="fecha_nacimiento">2002-02-11</field>
+        </record>
+
+        <record id="alumno_sergio_al" model="eduodoo.alumno">
+            <field name="name">Sergio</field>
+            <field name="apellidos">Ortiz Vargas</field>
+            <field name="email">sergio.ortiz@email.com</field>
+            <field name="telefono">612888888</field>
+            <field name="dni">88990011T</field>
+            <field name="fecha_nacimiento">1996-07-19</field>
+        </record>
+
+        <record id="alumno_marina" model="eduodoo.alumno">
+            <field name="name">Marina</field>
+            <field name="apellidos">Cruz Delgado</field>
+            <field name="email">marina.cruz@email.com</field>
+            <field name="telefono">612999999</field>
+            <field name="dni">99001122U</field>
+            <field name="fecha_nacimiento">2001-09-05</field>
+        </record>
+
+        <record id="alumno_hugo" model="eduodoo.alumno">
+            <field name="name">Hugo</field>
+            <field name="apellidos">Ramos Fuentes</field>
+            <field name="email">hugo.ramos@email.com</field>
+            <field name="telefono">613000000</field>
+            <field name="dni">00112233V</field>
+            <field name="fecha_nacimiento">1999-03-22</field>
+        </record>
+
+        <!-- ==================== MATRÍCULAS ==================== -->
+        <!-- A1: Laura, Carlos, María, Raquel, Adrián -->
+        <record id="mat_laura_a1" model="eduodoo.matricula">
+            <field name="alumno_id" ref="alumno_laura"/>
+            <field name="curso_id" ref="curso_a1"/>
+            <field name="state">confirmada</field>
+        </record>
+        <record id="mat_carlos_a1" model="eduodoo.matricula">
+            <field name="alumno_id" ref="alumno_carlos"/>
+            <field name="curso_id" ref="curso_a1"/>
+            <field name="state">confirmada</field>
+        </record>
+        <record id="mat_maria_a1" model="eduodoo.matricula">
+            <field name="alumno_id" ref="alumno_maria"/>
+            <field name="curso_id" ref="curso_a1"/>
+            <field name="state">confirmada</field>
+        </record>
+        <record id="mat_raquel_a1" model="eduodoo.matricula">
+            <field name="alumno_id" ref="alumno_raquel"/>
+            <field name="curso_id" ref="curso_a1"/>
+            <field name="state">confirmada</field>
+        </record>
+        <record id="mat_adrian_a1" model="eduodoo.matricula">
+            <field name="alumno_id" ref="alumno_adrian"/>
+            <field name="curso_id" ref="curso_a1"/>
+            <field name="state">confirmada</field>
+        </record>
+
+        <!-- A2: Pedro, Ana, Lucía, Daniel -->
+        <record id="mat_pedro_a2" model="eduodoo.matricula">
+            <field name="alumno_id" ref="alumno_pedro"/>
+            <field name="curso_id" ref="curso_a2"/>
+            <field name="state">confirmada</field>
+        </record>
+        <record id="mat_ana_a2" model="eduodoo.matricula">
+            <field name="alumno_id" ref="alumno_ana"/>
+            <field name="curso_id" ref="curso_a2"/>
+            <field name="state">confirmada</field>
+        </record>
+        <record id="mat_lucia_a2" model="eduodoo.matricula">
+            <field name="alumno_id" ref="alumno_lucia"/>
+            <field name="curso_id" ref="curso_a2"/>
+            <field name="state">confirmada</field>
+        </record>
+        <record id="mat_daniel_a2" model="eduodoo.matricula">
+            <field name="alumno_id" ref="alumno_daniel"/>
+            <field name="curso_id" ref="curso_a2"/>
+            <field name="state">confirmada</field>
+        </record>
+
+        <!-- B1: David, Elena, Carmen -->
+        <record id="mat_david_b1" model="eduodoo.matricula">
+            <field name="alumno_id" ref="alumno_david"/>
+            <field name="curso_id" ref="curso_b1"/>
+            <field name="state">confirmada</field>
+        </record>
+        <record id="mat_elena_b1" model="eduodoo.matricula">
+            <field name="alumno_id" ref="alumno_elena"/>
+            <field name="curso_id" ref="curso_b1"/>
+            <field name="state">confirmada</field>
+        </record>
+        <record id="mat_carmen_b1" model="eduodoo.matricula">
+            <field name="alumno_id" ref="alumno_carmen"/>
+            <field name="curso_id" ref="curso_b1"/>
+            <field name="state">confirmada</field>
+        </record>
+
+        <!-- B2: Pablo, Sofía, Álvaro, Irene -->
+        <record id="mat_pablo_b2" model="eduodoo.matricula">
+            <field name="alumno_id" ref="alumno_pablo"/>
+            <field name="curso_id" ref="curso_b2"/>
+            <field name="state">confirmada</field>
+        </record>
+        <record id="mat_sofia_b2" model="eduodoo.matricula">
+            <field name="alumno_id" ref="alumno_sofia"/>
+            <field name="curso_id" ref="curso_b2"/>
+            <field name="state">confirmada</field>
+        </record>
+        <record id="mat_alvaro_b2" model="eduodoo.matricula">
+            <field name="alumno_id" ref="alumno_alvaro"/>
+            <field name="curso_id" ref="curso_b2"/>
+            <field name="state">confirmada</field>
+        </record>
+        <record id="mat_irene_b2" model="eduodoo.matricula">
+            <field name="alumno_id" ref="alumno_irene"/>
+            <field name="curso_id" ref="curso_b2"/>
+            <field name="state">confirmada</field>
+        </record>
+
+        <!-- C1: Miguel, Sergio_al, Marina -->
+        <record id="mat_miguel_c1" model="eduodoo.matricula">
+            <field name="alumno_id" ref="alumno_miguel"/>
+            <field name="curso_id" ref="curso_c1"/>
+            <field name="state">confirmada</field>
+        </record>
+        <record id="mat_sergioal_c1" model="eduodoo.matricula">
+            <field name="alumno_id" ref="alumno_sergio_al"/>
+            <field name="curso_id" ref="curso_c1"/>
+            <field name="state">confirmada</field>
+        </record>
+        <record id="mat_marina_c1" model="eduodoo.matricula">
+            <field name="alumno_id" ref="alumno_marina"/>
+            <field name="curso_id" ref="curso_c1"/>
+            <field name="state">confirmada</field>
+        </record>
+
+        <!-- C2: Hugo -->
+        <record id="mat_hugo_c2" model="eduodoo.matricula">
+            <field name="alumno_id" ref="alumno_hugo"/>
+            <field name="curso_id" ref="curso_c2"/>
+            <field name="state">confirmada</field>
+        </record>
+
+        <!-- ==================== SESIONES (Martes y Jueves) ==================== -->
+        <!-- A1 - Martes 10:00 y Jueves 10:00 (Laura, Carlos, María) -->
+        <record id="sesion_a1_martes" model="eduodoo.sesion">
+            <field name="curso_id" ref="curso_a1"/>
+            <field name="profesor_id" ref="profesor_javier"/>
+            <field name="fecha_inicio">2026-02-17 10:00:00</field>
+            <field name="duracion">1.5</field>
+            <field name="num_asientos">15</field>
+            <field name="state">confirmada</field>
+            <field name="alumno_ids" eval="[(6, 0, [ref('alumno_laura'), ref('alumno_carlos'), ref('alumno_maria'), ref('alumno_raquel'), ref('alumno_adrian')])]"/>
+        </record>
+        <record id="sesion_a1_jueves" model="eduodoo.sesion">
+            <field name="curso_id" ref="curso_a1"/>
+            <field name="profesor_id" ref="profesor_javier"/>
+            <field name="fecha_inicio">2026-02-19 10:00:00</field>
+            <field name="duracion">1.5</field>
+            <field name="num_asientos">15</field>
+            <field name="state">confirmada</field>
+            <field name="alumno_ids" eval="[(6, 0, [ref('alumno_laura'), ref('alumno_carlos'), ref('alumno_maria'), ref('alumno_raquel'), ref('alumno_adrian')])]"/>
+        </record>
+
+        <!-- A2 - Martes 12:00 y Jueves 12:00 (Pedro, Ana) -->
+        <record id="sesion_a2_martes" model="eduodoo.sesion">
+            <field name="curso_id" ref="curso_a2"/>
+            <field name="profesor_id" ref="profesor_javier"/>
+            <field name="fecha_inicio">2026-02-17 12:00:00</field>
+            <field name="duracion">1.5</field>
+            <field name="num_asientos">15</field>
+            <field name="state">confirmada</field>
+            <field name="alumno_ids" eval="[(6, 0, [ref('alumno_pedro'), ref('alumno_ana'), ref('alumno_lucia'), ref('alumno_daniel')])]"/>
+        </record>
+        <record id="sesion_a2_jueves" model="eduodoo.sesion">
+            <field name="curso_id" ref="curso_a2"/>
+            <field name="profesor_id" ref="profesor_javier"/>
+            <field name="fecha_inicio">2026-02-19 12:00:00</field>
+            <field name="duracion">1.5</field>
+            <field name="num_asientos">15</field>
+            <field name="state">confirmada</field>
+            <field name="alumno_ids" eval="[(6, 0, [ref('alumno_pedro'), ref('alumno_ana'), ref('alumno_lucia'), ref('alumno_daniel')])]"/>
+        </record>
+
+        <!-- B1 - Martes 16:00 y Jueves 16:00 (David, Elena) -->
+        <record id="sesion_b1_martes" model="eduodoo.sesion">
+            <field name="curso_id" ref="curso_b1"/>
+            <field name="profesor_id" ref="profesor_juancarlos"/>
+            <field name="fecha_inicio">2026-02-17 16:00:00</field>
+            <field name="duracion">1.5</field>
+            <field name="num_asientos">12</field>
+            <field name="state">confirmada</field>
+            <field name="alumno_ids" eval="[(6, 0, [ref('alumno_david'), ref('alumno_elena'), ref('alumno_carmen')])]"/>
+        </record>
+        <record id="sesion_b1_jueves" model="eduodoo.sesion">
+            <field name="curso_id" ref="curso_b1"/>
+            <field name="profesor_id" ref="profesor_juancarlos"/>
+            <field name="fecha_inicio">2026-02-19 16:00:00</field>
+            <field name="duracion">1.5</field>
+            <field name="num_asientos">12</field>
+            <field name="state">confirmada</field>
+            <field name="alumno_ids" eval="[(6, 0, [ref('alumno_david'), ref('alumno_elena'), ref('alumno_carmen')])]"/>
+        </record>
+
+        <!-- B2 - Martes 18:00 y Jueves 18:00 (Pablo, Sofía) -->
+        <record id="sesion_b2_martes" model="eduodoo.sesion">
+            <field name="curso_id" ref="curso_b2"/>
+            <field name="profesor_id" ref="profesor_sergio"/>
+            <field name="fecha_inicio">2026-02-17 18:00:00</field>
+            <field name="duracion">1.5</field>
+            <field name="num_asientos">12</field>
+            <field name="state">confirmada</field>
+            <field name="alumno_ids" eval="[(6, 0, [ref('alumno_pablo'), ref('alumno_sofia'), ref('alumno_alvaro'), ref('alumno_irene')])]"/>
+        </record>
+        <record id="sesion_b2_jueves" model="eduodoo.sesion">
+            <field name="curso_id" ref="curso_b2"/>
+            <field name="profesor_id" ref="profesor_sergio"/>
+            <field name="fecha_inicio">2026-02-19 18:00:00</field>
+            <field name="duracion">1.5</field>
+            <field name="num_asientos">12</field>
+            <field name="state">confirmada</field>
+            <field name="alumno_ids" eval="[(6, 0, [ref('alumno_pablo'), ref('alumno_sofia'), ref('alumno_alvaro'), ref('alumno_irene')])]"/>
+        </record>
+
+        <!-- C1 - Martes 19:30 y Jueves 19:30 (Miguel) -->
+        <record id="sesion_c1_martes" model="eduodoo.sesion">
+            <field name="curso_id" ref="curso_c1"/>
+            <field name="profesor_id" ref="profesor_ines"/>
+            <field name="fecha_inicio">2026-02-17 19:30:00</field>
+            <field name="duracion">1.5</field>
+            <field name="num_asientos">10</field>
+            <field name="state">confirmada</field>
+            <field name="alumno_ids" eval="[(6, 0, [ref('alumno_miguel'), ref('alumno_sergio_al'), ref('alumno_marina')])]"/>
+        </record>
+        <record id="sesion_c1_jueves" model="eduodoo.sesion">
+            <field name="curso_id" ref="curso_c1"/>
+            <field name="profesor_id" ref="profesor_ines"/>
+            <field name="fecha_inicio">2026-02-19 19:30:00</field>
+            <field name="duracion">1.5</field>
+            <field name="num_asientos">10</field>
+            <field name="state">confirmada</field>
+            <field name="alumno_ids" eval="[(6, 0, [ref('alumno_miguel'), ref('alumno_sergio_al'), ref('alumno_marina')])]"/>
+        </record>
+
+        <!-- C2 - Martes 17:00 y Jueves 17:00 (Hugo) -->
+        <record id="sesion_c2_martes" model="eduodoo.sesion">
+            <field name="curso_id" ref="curso_c2"/>
+            <field name="profesor_id" ref="profesor_ines"/>
+            <field name="fecha_inicio">2026-02-17 17:00:00</field>
+            <field name="duracion">1.5</field>
+            <field name="num_asientos">10</field>
+            <field name="state">confirmada</field>
+            <field name="alumno_ids" eval="[(6, 0, [ref('alumno_hugo')])]"/>
+        </record>
+        <record id="sesion_c2_jueves" model="eduodoo.sesion">
+            <field name="curso_id" ref="curso_c2"/>
+            <field name="profesor_id" ref="profesor_ines"/>
+            <field name="fecha_inicio">2026-02-19 17:00:00</field>
+            <field name="duracion">1.5</field>
+            <field name="num_asientos">10</field>
+            <field name="state">confirmada</field>
+            <field name="alumno_ids" eval="[(6, 0, [ref('alumno_hugo')])]"/>
+        </record>
+
+    </data>
+</odoo>

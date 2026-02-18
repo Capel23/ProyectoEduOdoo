@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista List de Matrículas -->
+    <record id="view_eduodoo_matricula_tree" model="ir.ui.view">
+        <field name="name">eduodoo.matricula.tree</field>
+        <field name="model">eduodoo.matricula</field>
+        <field name="arch" type="xml">
+            <list string="Matrículas" decoration-info="state == 'borrador'" decoration-warning="state == 'confirmada'" decoration-success="state == 'pagada'" decoration-danger="state == 'cancelada'">
+                <field name="name"/>
+                <field name="alumno_id"/>
+                <field name="curso_id"/>
+                <field name="curso_nivel" widget="badge"/>
+                <field name="fecha_matricula"/>
+                <field name="precio_curso"/>
+                <field name="descuento"/>
+                <field name="precio_final"/>
+                <field name="state" widget="badge" decoration-info="state == 'borrador'" decoration-warning="state == 'confirmada'" decoration-success="state == 'pagada'" decoration-danger="state == 'cancelada'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista Form de Matrículas -->
+    <record id="view_eduodoo_matricula_form" model="ir.ui.view">
+        <field name="name">eduodoo.matricula.form</field>
+        <field name="model">eduodoo.matricula</field>
+        <field name="arch" type="xml">
+            <form string="Matrícula">
+                <header>
+                    <button name="action_confirmar" string="Confirmar" type="object" class="btn-primary" invisible="state != 'borrador'"/>
+                    <button name="action_pagar" string="Registrar Pago" type="object" class="btn-success" invisible="state != 'confirmada'"/>
+                    <button name="action_cancelar" string="Cancelar" type="object" class="btn-danger" invisible="state in ['pagada', 'cancelada']"/>
+                    <button name="action_borrador" string="Volver a Borrador" type="object" invisible="state not in ['confirmada', 'cancelada']"/>
+                    <field name="state" widget="statusbar" statusbar_visible="borrador,confirmada,pagada"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Información de Matrícula">
+                            <field name="alumno_id"/>
+                            <field name="alumno_email"/>
+                            <field name="curso_id"/>
+                            <field name="curso_nivel"/>
+                        </group>
+                        <group string="Fechas">
+                            <field name="fecha_matricula"/>
+                            <field name="fecha_confirmacion"/>
+                            <field name="fecha_pago"/>
+                        </group>
+                    </group>
+                    <group string="Información Económica">
+                        <group>
+                            <field name="precio_curso"/>
+                            <field name="descuento"/>
+                        </group>
+                        <group>
+                            <field name="precio_final"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Facturas">
+                            <field name="factura_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="fecha_emision"/>
+                                    <field name="cantidad"/>
+                                    <field name="concepto"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notas">
+                            <field name="notas" placeholder="Notas sobre la matrícula..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista Kanban de Matrículas -->
+    <record id="view_eduodoo_matricula_kanban" model="ir.ui.view">
+        <field name="name">eduodoo.matricula.kanban</field>
+        <field name="model">eduodoo.matricula</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="alumno_id"/>
+                <field name="curso_id"/>
+                <field name="precio_final"/>
+                <field name="state"/>
+                <field name="color"/>
+                <progressbar field="state" colors='{"borrador": "muted", "confirmada": "warning", "pagada": "success", "cancelada": "danger"}'/>
+                <templates>
+                    <t t-name="card">
+                        <main>
+                            <div class="o_kanban_record_title">
+                                <field name="name" class="fw-bold"/>
+                            </div>
+                            <div>
+                                <i class="fa fa-user me-1"/> <field name="alumno_id"/>
+                            </div>
+                            <div>
+                                <i class="fa fa-book me-1"/> <field name="curso_id"/>
+                            </div>
+                            <footer class="pt-2">
+                                <strong class="text-primary">
+                                    <field name="precio_final"/>€
+                                </strong>
+                                <field name="state" widget="label_selection" options="{'classes': {'borrador': 'default', 'confirmada': 'warning', 'pagada': 'success', 'cancelada': 'danger'}}"/>
+                            </footer>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Vista Search de Matrículas -->
+    <record id="view_eduodoo_matricula_search" model="ir.ui.view">
+        <field name="name">eduodoo.matricula.search</field>
+        <field name="model">eduodoo.matricula</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Matrículas">
+                <field name="name"/>
+                <field name="alumno_id"/>
+                <field name="curso_id"/>
+                <separator/>
+                <filter string="En Borrador" name="draft" domain="[('state', '=', 'borrador')]"/>
+                <filter string="Confirmadas" name="confirmed" domain="[('state', '=', 'confirmada')]"/>
+                <filter string="Pagadas" name="paid" domain="[('state', '=', 'pagada')]"/>
+                <filter string="Canceladas" name="cancelled" domain="[('state', '=', 'cancelada')]"/>
+                <separator/>
+                <filter string="Archivados" name="archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Alumno" name="group_alumno" context="{'group_by': 'alumno_id'}"/>
+                    <filter string="Curso" name="group_curso" context="{'group_by': 'curso_id'}"/>
+                    <filter string="Estado" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Mes de Matrícula" name="group_fecha" context="{'group_by': 'fecha_matricula:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Acción de Matrículas -->
+    <record id="action_eduodoo_matricula" model="ir.actions.act_window">
+        <field name="name">Matrículas</field>
+        <field name="res_model">eduodoo.matricula</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Registra tu primera matrícula
+            </p>
+            <p>
+                Gestiona las matrículas de los alumnos con seguimiento de estado y pagos.
+            </p>
+        </field>
+    </record>
+
+    <!-- Acción Kanban de Matrículas -->
+    <record id="action_eduodoo_matricula_kanban" model="ir.actions.act_window">
+        <field name="name">Gestión de Matrículas</field>
+        <field name="res_model">eduodoo.matricula</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+</odoo>

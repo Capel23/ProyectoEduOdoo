@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menú Principal de EduOdoo -->
+    <menuitem id="menu_eduodoo_root"
+              name="EduOdoo"
+              sequence="10"
+              web_icon="eduodoo,static/description/icon.png"/>
+
+    <!-- Submenú Gestión Académica -->
+    <menuitem id="menu_eduodoo_academic"
+              name="Gestión Académica"
+              parent="menu_eduodoo_root"
+              sequence="10"/>
+
+    <menuitem id="menu_eduodoo_curso"
+              name="Cursos"
+              parent="menu_eduodoo_academic"
+              action="action_eduodoo_curso"
+              sequence="10"/>
+
+    <menuitem id="menu_eduodoo_clase"
+              name="Clases/Grupos"
+              parent="menu_eduodoo_academic"
+              action="action_eduodoo_clase"
+              sequence="20"/>
+
+    <menuitem id="menu_eduodoo_sesion"
+              name="Sesiones"
+              parent="menu_eduodoo_academic"
+              action="action_eduodoo_sesion"
+              sequence="30"/>
+
+    <menuitem id="menu_eduodoo_sesion_calendar"
+              name="Calendario"
+              parent="menu_eduodoo_academic"
+              action="action_eduodoo_sesion_calendar"
+              sequence="40"/>
+
+    <menuitem id="menu_eduodoo_sesion_kanban"
+              name="Planificación"
+              parent="menu_eduodoo_academic"
+              action="action_eduodoo_sesion_kanban"
+              sequence="50"/>
+
+    <!-- Submenú Personas -->
+    <menuitem id="menu_eduodoo_people"
+              name="Personas"
+              parent="menu_eduodoo_root"
+              sequence="20"/>
+
+    <menuitem id="menu_eduodoo_alumno"
+              name="Alumnos"
+              parent="menu_eduodoo_people"
+              action="action_eduodoo_alumno"
+              sequence="10"/>
+
+    <menuitem id="menu_eduodoo_profesor"
+              name="Profesores"
+              parent="menu_eduodoo_people"
+              action="action_eduodoo_profesor"
+              sequence="20"/>
+
+    <!-- Submenú Administración -->
+    <menuitem id="menu_eduodoo_admin"
+              name="Administración"
+              parent="menu_eduodoo_root"
+              sequence="30"/>
+
+    <menuitem id="menu_eduodoo_matricula"
+              name="Matrículas"
+              parent="menu_eduodoo_admin"
+              action="action_eduodoo_matricula"
+              sequence="10"/>
+
+    <menuitem id="menu_eduodoo_matricula_kanban"
+              name="Gestión Matrículas"
+              parent="menu_eduodoo_admin"
+              action="action_eduodoo_matricula_kanban"
+              sequence="20"/>
+
+    <menuitem id="menu_eduodoo_facturacion"
+              name="Facturación"
+              parent="menu_eduodoo_admin"
+              action="action_eduodoo_facturacion"
+              sequence="30"/>
+</odoo>

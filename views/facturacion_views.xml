@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista List de Facturación -->
+    <record id="view_eduodoo_facturacion_tree" model="ir.ui.view">
+        <field name="name">eduodoo.facturacion.tree</field>
+        <field name="model">eduodoo.facturacion</field>
+        <field name="arch" type="xml">
+            <list string="Facturas" decoration-info="state == 'borrador'" decoration-primary="state == 'emitida'" decoration-success="state == 'pagada'" decoration-warning="state == 'vencida'" decoration-danger="state == 'cancelada'">
+                <field name="name"/>
+                <field name="alumno_id"/>
+                <field name="curso_id"/>
+                <field name="concepto"/>
+                <field name="cantidad"/>
+                <field name="fecha_emision"/>
+                <field name="fecha_pago"/>
+                <field name="metodo_pago"/>
+                <field name="state" widget="badge" decoration-info="state == 'borrador'" decoration-primary="state == 'emitida'" decoration-success="state == 'pagada'" decoration-warning="state == 'vencida'" decoration-danger="state == 'cancelada'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista Form de Facturación -->
+    <record id="view_eduodoo_facturacion_form" model="ir.ui.view">
+        <field name="name">eduodoo.facturacion.form</field>
+        <field name="model">eduodoo.facturacion</field>
+        <field name="arch" type="xml">
+            <form string="Factura">
+                <header>
+                    <button name="action_emitir" string="Emitir" type="object" class="btn-primary" invisible="state != 'borrador'"/>
+                    <button name="action_pagar" string="Marcar como Pagada" type="object" class="btn-success" invisible="state != 'emitida'"/>
+                    <button name="action_cancelar" string="Cancelar" type="object" class="btn-danger" invisible="state in ['pagada', 'cancelada']"/>
+                    <button name="action_borrador" string="Volver a Borrador" type="object" invisible="state != 'cancelada'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="borrador,emitida,pagada"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Seleccionar Matrícula Existente">
+                            <field name="matricula_id"/>
+                        </group>
+                    </group>
+                    <!-- Mostrar esta sección solo si no hay matrícula seleccionada -->
+                    <group invisible="matricula_id">
+                        <group string="O Crear Factura Directa">
+                            <field name="alumno_directo_id" required="1"/>
+                            <field name="curso_directo_id" required="1" domain="[('active', '=', True)]"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Información de la Factura">
+                            <field name="alumno_id" readonly="1"/>
+                            <field name="curso_id" readonly="1"/>
+                            <field name="concepto" placeholder="Descripción del pago..."/>
+                        </group>
+                        <group string="Información Económica">
+                            <field name="cantidad" readonly="1"/>
+                            <field name="metodo_pago"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Fechas">
+                            <field name="fecha_emision"/>
+                            <field name="fecha_vencimiento"/>
+                            <field name="fecha_pago"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Notas">
+                            <field name="notas" placeholder="Notas adicionales..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista Kanban de Facturación -->
+    <record id="view_eduodoo_facturacion_kanban" model="ir.ui.view">
+        <field name="name">eduodoo.facturacion.kanban</field>
+        <field name="model">eduodoo.facturacion</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="alumno_id"/>
+                <field name="cantidad"/>
+                <field name="concepto"/>
+                <field name="state"/>
+                <field name="color"/>
+                <progressbar field="state" colors='{"borrador": "muted", "emitida": "primary", "pagada": "success", "vencida": "warning", "cancelada": "danger"}'/>
+                <templates>
+                    <t t-name="card">
+                        <main>
+                            <div class="o_kanban_record_title">
+                                <field name="name" class="fw-bold"/>
+                            </div>
+                            <div>
+                                <i class="fa fa-user me-1"/> <field name="alumno_id"/>
+                            </div>
+                            <div class="text-truncate">
+                                <field name="concepto"/>
+                            </div>
+                            <footer class="pt-2">
+                                <strong class="text-success fs-5">
+                                    <field name="cantidad"/>€
+                                </strong>
+                            </footer>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Vista Search de Facturación -->
+    <record id="view_eduodoo_facturacion_search" model="ir.ui.view">
+        <field name="name">eduodoo.facturacion.search</field>
+        <field name="model">eduodoo.facturacion</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Facturas">
+                <field name="name"/>
+                <field name="alumno_id"/>
+                <field name="curso_id"/>
+                <field name="concepto"/>
+                <separator/>
+                <filter string="Borrador" name="draft" domain="[('state', '=', 'borrador')]"/>
+                <filter string="Emitidas" name="issued" domain="[('state', '=', 'emitida')]"/>
+                <filter string="Pagadas" name="paid" domain="[('state', '=', 'pagada')]"/>
+                <filter string="Vencidas" name="overdue" domain="[('state', '=', 'vencida')]"/>
+                <filter string="Canceladas" name="cancelled" domain="[('state', '=', 'cancelada')]"/>
+                <separator/>
+                <group>
+                    <filter string="Alumno" name="group_alumno" context="{'group_by': 'alumno_id'}"/>
+                    <filter string="Curso" name="group_curso" context="{'group_by': 'curso_id'}"/>
+                    <filter string="Estado" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Método de Pago" name="group_metodo" context="{'group_by': 'metodo_pago'}"/>
+                    <filter string="Mes de Emisión" name="group_fecha" context="{'group_by': 'fecha_emision:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Secuencia para número de factura -->
+    <record id="seq_eduodoo_facturacion" model="ir.sequence">
+        <field name="name">Secuencia Factura EduOdoo</field>
+        <field name="code">eduodoo.facturacion.sequence</field>
+        <field name="prefix">FACT-%(year)s-</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <!-- Acción de Facturación -->
+    <record id="action_eduodoo_facturacion" model="ir.actions.act_window">
+        <field name="name">Facturas</field>
+        <field name="res_model">eduodoo.facturacion</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primera factura
+            </p>
+            <p>
+                Gestiona la facturación de la academia.
+            </p>
+        </field>
+    </record>
+</odoo>

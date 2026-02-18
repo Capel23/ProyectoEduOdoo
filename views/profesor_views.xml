@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista List de Profesores -->
+    <record id="view_eduodoo_profesor_tree" model="ir.ui.view">
+        <field name="name">eduodoo.profesor.tree</field>
+        <field name="model">eduodoo.profesor</field>
+        <field name="arch" type="xml">
+            <list string="Profesores">
+                <field name="nombre_completo"/>
+                <field name="titulacion"/>
+                <field name="email"/>
+                <field name="telefono"/>
+                <field name="total_cursos"/>
+                <field name="total_sesiones"/>
+                <field name="curso_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista Form de Profesores -->
+    <record id="view_eduodoo_profesor_form" model="ir.ui.view">
+        <field name="name">eduodoo.profesor.form</field>
+        <field name="model">eduodoo.profesor</field>
+        <field name="arch" type="xml">
+            <form string="Profesor">
+                <sheet>
+                    <field name="image" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="nombre_completo" readonly="1"/>
+                        </h1>
+                        <h3>
+                            <field name="titulacion" placeholder="Titulación"/>
+                        </h3>
+                    </div>
+                    <group>
+                        <group string="Información Personal">
+                            <field name="name" string="Nombre"/>
+                            <field name="apellidos"/>
+                            <field name="email"/>
+                            <field name="telefono"/>
+                        </group>
+                        <group string="Información Laboral">
+                            <field name="fecha_contratacion"/>
+                            <field name="total_cursos"/>
+                            <field name="total_sesiones"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Especialidad">
+                            <field name="especialidad" placeholder="Especialidades del profesor..."/>
+                        </page>
+                        <page string="Cursos que imparte">
+                            <field name="curso_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="nivel"/>
+                                    <field name="precio"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Sesiones Asignadas">
+                            <field name="sesion_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="curso_id"/>
+                                    <field name="fecha_inicio"/>
+                                    <field name="duracion"/>
+                                    <field name="porcentaje_ocupacion" widget="progressbar"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Clases Asignadas">
+                            <field name="clase_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="codigo"/>
+                                    <field name="curso_id"/>
+                                    <field name="horario_display"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista Kanban de Profesores -->
+    <record id="view_eduodoo_profesor_kanban" model="ir.ui.view">
+        <field name="name">eduodoo.profesor.kanban</field>
+        <field name="model">eduodoo.profesor</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+                <field name="nombre_completo"/>
+                <field name="titulacion"/>
+                <field name="email"/>
+                <field name="total_cursos"/>
+                <field name="total_sesiones"/>
+                <field name="image"/>
+                <templates>
+                    <t t-name="card">
+                        <aside>
+                            <field name="image" widget="image" class="rounded"/>
+                        </aside>
+                        <main>
+                            <field name="nombre_completo" class="fw-bold"/>
+                            <div class="text-muted fst-italic">
+                                <field name="titulacion"/>
+                            </div>
+                            <div class="text-muted">
+                                <i class="fa fa-envelope me-1"/> <field name="email"/>
+                            </div>
+                            <footer class="pt-2">
+                                <span class="badge bg-primary">
+                                    <field name="total_cursos"/> cursos
+                                </span>
+                                <span class="badge bg-success">
+                                    <field name="total_sesiones"/> sesiones
+                                </span>
+                            </footer>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Vista Search de Profesores -->
+    <record id="view_eduodoo_profesor_search" model="ir.ui.view">
+        <field name="name">eduodoo.profesor.search</field>
+        <field name="model">eduodoo.profesor</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Profesores">
+                <field name="nombre_completo"/>
+                <field name="titulacion"/>
+                <field name="email"/>
+                <field name="curso_ids"/>
+                <filter string="Archivados" name="archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Titulación" name="group_titulacion" context="{'group_by': 'titulacion'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Acción de Profesores -->
+    <record id="action_eduodoo_profesor" model="ir.actions.act_window">
+        <field name="name">Profesores</field>
+        <field name="res_model">eduodoo.profesor</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Añade tu primer profesor
+            </p>
+            <p>
+                Gestiona el equipo docente de tu academia.
+            </p>
+        </field>
+    </record>
+</odoo>

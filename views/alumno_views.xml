@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista List de Alumnos -->
+    <record id="view_eduodoo_alumno_tree" model="ir.ui.view">
+        <field name="name">eduodoo.alumno.tree</field>
+        <field name="model">eduodoo.alumno</field>
+        <field name="arch" type="xml">
+            <list string="Alumnos">
+                <field name="nombre_completo"/>
+                <field name="email"/>
+                <field name="telefono"/>
+                <field name="dni"/>
+                <field name="fecha_registro"/>
+                <field name="total_sesiones"/>
+                <field name="total_matriculas"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista Form de Alumnos -->
+    <record id="view_eduodoo_alumno_form" model="ir.ui.view">
+        <field name="name">eduodoo.alumno.form</field>
+        <field name="model">eduodoo.alumno</field>
+        <field name="arch" type="xml">
+            <form string="Alumno">
+                <sheet>
+                    <field name="image" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="nombre_completo" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Información Personal">
+                            <field name="name" string="Nombre"/>
+                            <field name="apellidos"/>
+                            <field name="dni"/>
+                            <field name="fecha_nacimiento"/>
+                        </group>
+                        <group string="Contacto">
+                            <field name="email"/>
+                            <field name="telefono"/>
+                            <field name="direccion"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="fecha_registro"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="total_sesiones"/>
+                            <field name="total_matriculas"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Sesiones">
+                            <field name="sesion_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="curso_id"/>
+                                    <field name="fecha_inicio"/>
+                                    <field name="profesor_id"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Matrículas">
+                            <field name="matricula_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="curso_id"/>
+                                    <field name="fecha_matricula"/>
+                                    <field name="precio_final"/>
+                                    <field name="state" widget="badge" decoration-info="state == 'borrador'" decoration-warning="state == 'confirmada'" decoration-success="state == 'pagada'" decoration-danger="state == 'cancelada'"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notas">
+                            <field name="notas" placeholder="Notas sobre el alumno..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista Kanban de Alumnos -->
+    <record id="view_eduodoo_alumno_kanban" model="ir.ui.view">
+        <field name="name">eduodoo.alumno.kanban</field>
+        <field name="model">eduodoo.alumno</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+                <field name="nombre_completo"/>
+                <field name="email"/>
+                <field name="telefono"/>
+                <field name="total_sesiones"/>
+                <field name="total_matriculas"/>
+                <field name="image"/>
+                <templates>
+                    <t t-name="card">
+                        <aside>
+                            <field name="image" widget="image" class="rounded"/>
+                        </aside>
+                        <main>
+                            <field name="nombre_completo" class="fw-bold"/>
+                            <div class="text-muted">
+                                <i class="fa fa-envelope me-1"/> <field name="email"/>
+                            </div>
+                            <div class="text-muted">
+                                <i class="fa fa-phone me-1"/> <field name="telefono"/>
+                            </div>
+                            <footer class="pt-2">
+                                <span class="badge bg-primary">
+                                    <field name="total_sesiones"/> sesiones
+                                </span>
+                                <span class="badge bg-success">
+                                    <field name="total_matriculas"/> matrículas
+                                </span>
+                            </footer>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Vista Search de Alumnos -->
+    <record id="view_eduodoo_alumno_search" model="ir.ui.view">
+        <field name="name">eduodoo.alumno.search</field>
+        <field name="model">eduodoo.alumno</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Alumnos">
+                <field name="nombre_completo"/>
+                <field name="email"/>
+                <field name="dni"/>
+                <field name="telefono"/>
+                <filter string="Archivados" name="archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Fecha de Registro" name="group_fecha" context="{'group_by': 'fecha_registro:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Acción de Alumnos -->
+    <record id="action_eduodoo_alumno" model="ir.actions.act_window">
+        <field name="name">Alumnos</field>
+        <field name="res_model">eduodoo.alumno</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Registra tu primer alumno
+            </p>
+            <p>
+                Gestiona la información de los alumnos de tu academia.
+            </p>
+        </field>
+    </record>
+</odoo>

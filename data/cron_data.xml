@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Cron: Auto-finalizar sesiones pasadas -->
+    <record id="cron_auto_finalizar_sesiones" model="ir.cron">
+        <field name="name">Auto-Finalizar Sesiones Pasadas</field>
+        <field name="model_id" ref="model_eduodoo_sesion"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_auto_finalizar_sesiones()</field>
+        <field name="interval_number">10</field>
+        <field name="interval_type">minutes</field>
+        <field name="numbercall">-1</field>
+        <field name="active">True</field>
+    </record>
+</odoo>

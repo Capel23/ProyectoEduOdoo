@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.DS_Store
+*.swp
+/data/*_data.xml
+# Except demo and security
+!/data/demo_data.xml
+!/data/cron_data.xml
